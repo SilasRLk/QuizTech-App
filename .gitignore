@@ -1,0 +1,13 @@
+node_modules/
+.gradle/
+build/
+android/.gradle/
+android/app/build/
+android/local.properties
+ios/Pods/
+ios/build/
+.DS_Store
+*.jks
+*.keystore
+.env
+android/termux-android-studio/

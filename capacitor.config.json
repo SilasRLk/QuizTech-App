@@ -1,0 +1,31 @@
+{
+  "appId": "com.quiztech.app",
+  "appName": "QuizTech",
+  "webDir": "www",
+  "backgroundColor": "#080808",
+  "server": {
+    "allowNavigation": [
+      "drive.google.com",
+      "docs.google.com",
+      "*.googleusercontent.com",
+      "github.com",
+      "*.githubusercontent.com"
+    ]
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_quiztech",
+      "iconColor": "#f5c542"
+    }
+  },
+  "android": {
+    "backgroundColor": "#080808"
+  },
+  "ios": {
+    "backgroundColor": "#080808",
+    "contentInset": "always"
+  }
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#241044">
+<title>QuizTech</title>
+<style>
+:root{--bg:#10002b;--panel:#32106b;--purple:#a100ff;--yellow:#ffe600;--pink:#ff2ea6;--cyan:#00e5ff;--green:#00d96b;--red:#ff304f;--text:#fff;--muted:#f0dfff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 8%,#ff2ea6 0,transparent 30%),radial-gradient(circle at 90% 85%,#00c8ff 0,transparent 28%),linear-gradient(135deg,#160039,#310078 55%,#10002b);font-family:system-ui,Arial;color:var(--text);display:flex;justify-content:center;align-items:center;padding:18px}
+.app{width:min(100%,560px)}.card{background:linear-gradient(145deg,rgba(77,20,150,.98),rgba(35,5,83,.98));border:2px solid #d14dff;border-radius:24px;padding:24px;box-shadow:0 18px 50px #0009,0 0 25px #a100ff66}
+.logo{text-align:center;font-weight:1000;font-size:clamp(38px,10vw,56px);letter-spacing:-2px;color:var(--yellow);text-shadow:3px 3px 0 #ff2ea6,0 0 18px #ffe60088}.sub{text-align:center;color:var(--muted);margin:0 0 24px}
+.tag{display:inline-block;background:linear-gradient(90deg,#ff2ea6,#a100ff);color:#fff;padding:7px 12px;border-radius:99px;font-size:13px;font-weight:800}
+button{border:0;border-radius:14px;padding:15px 18px;font-size:16px;font-weight:800;cursor:pointer;width:100%;background:linear-gradient(90deg,#ffe600,#ff9d00);color:#240044;box-shadow:0 5px 0 #b84b00,0 0 18px #ffe60055;margin-top:12px}
+button.secondary{background:linear-gradient(90deg,#00bfff,#7b2cff);color:white;border:1px solid #6ffaff;box-shadow:0 5px 0 #350078}
+.option{display:block;width:100%;text-align:left;background:linear-gradient(100deg,#4c168e,#6513a8);color:white;border:2px solid #b45cff;margin:10px 0;padding:14px;border-radius:13px;font-weight:600}
+.option.selected{background:#6840a0;border:2px solid var(--yellow)}.option.correct-answer{background:linear-gradient(100deg,#00b84f,#00e676)!important;border:2px solid #a8ffca!important;color:#032b15!important;box-shadow:0 0 18px #00ff8055}.option.wrong-answer{background:linear-gradient(100deg,#d90032,#ff304f)!important;border:2px solid #ff9aaa!important;color:#fff!important}.option:disabled{opacity:1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 12px;color:var(--muted);font-size:14px}
+.track{height:9px;background:#7137b9;border-radius:20px;overflow:hidden;border:1px solid #c77bff}.bar{height:100%;background:linear-gradient(90deg,#ffe600,#ff2ea6,#00e5ff);width:0;transition:width .35s}
+h2{font-size:22px;line-height:1.35;margin:22px 0}.muted{color:var(--muted)}.score{font-size:58px;text-align:center;color:var(--yellow);font-weight:1000;margin:12px}
+.review{padding:12px;border-radius:12px;background:linear-gradient(100deg,#4c168e,#6813a4);border:1px solid #b45cff;margin:9px 0;font-size:14px}.correct{color:#8ff0ae}.wrong{color:#ffaaa8}
+.hidden{display:none}.small{text-align:center;color:var(--muted);font-size:12px;margin-top:16px}
+
+@keyframes pageTurnIn {
+  0% { opacity: 0; transform: perspective(1100px) rotateY(-38deg) translateX(34px) scale(.94); transform-origin: left center; filter:brightness(1.5); }
+  55% { opacity: 1; transform: perspective(1100px) rotateY(8deg) translateX(-3px) scale(1.01); filter:brightness(1.15); }
+  100% { opacity: 1; transform: perspective(1100px) rotateY(0deg) translateX(0) scale(1); filter:brightness(1); }
+}
+@keyframes popIn {from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.screen-enter { animation: pageTurnIn .65s cubic-bezier(.2,.75,.25,1) both; backface-visibility:hidden; }
+.question-enter{animation:popIn .35s ease both}.option{animation:popIn .35s ease both}.option:nth-child(2){animation-delay:.04s}.option:nth-child(3){animation-delay:.08s}.option:nth-child(4){animation-delay:.12s}
+@media (prefers-reduced-motion: reduce) {
+  .screen-enter { animation:none; }
+}
+
+</style>
+</head>
+<body><main class="app">
+<section class="card" id="home">
+<div class="logo">QuizTech</div><p class="sub">Aprender também pode ser um jogo!</p>
+<div style="text-align:center"><span class="tag">25 PERGUNTAS • TECNOLOGIA NA EDUCAÇÃO</span></div>
+<p style="text-align:center;margin:24px 0 8px">Teste seus conhecimentos, some pontos e descubra sua pontuação.</p>
+<div style="background:#39205a;padding:14px;border-radius:14px;margin:14px 0">
+<label for="playerName" style="display:block;color:#ffd43b;font-weight:800;margin-bottom:8px">NOME DO JOGADOR</label>
+<input id="playerName" maxlength="18" placeholder="Digite seu apelido" style="width:100%;padding:13px;border-radius:10px;border:1px solid #8b5cf6;background:#211036;color:white;font-size:16px">
+</div>
+<button id="start">COMEÇAR</button>
+<button class="secondary" id="profileBtn">MEU PERFIL</button>
+<button class="secondary" id="rankingBtn">RANKING DOS JOGADORES</button>
+<button class="secondary" id="how">COMO JOGAR</button>
+<p class="small">Quiz educativo • Feito para celular</p>
+</section>
+<section class="card hidden" id="game">
+<div class="top"><span id="counter">Pergunta 1 de 25</span><span id="points">0 pontos</span></div>
+<div class="track"><div class="bar" id="bar"></div></div>
+<h2 id="question"></h2><div id="options"></div>
+<button id="next" disabled>CONFIRMAR RESPOSTA</button>
+<p class="small" id="feedback" aria-live="polite"></p>
+</section>
+<section class="card hidden" id="profile">
+<div class="logo" style="font-size:38px">Meu perfil</div>
+<p class="sub">Veja seu apelido e seus pontos acumulados neste aparelho.</p>
+<div class="review"><b>Jogador:</b> <span id="profileName">Visitante</span></div>
+<div class="review"><b>Pontos acumulados:</b> <span id="profilePoints">0</span></div>
+<label for="renameInput" style="display:block;color:#ffd43b;font-weight:800;margin:14px 0 8px">MUDAR NOME</label>
+<input id="renameInput" maxlength="18" placeholder="Novo apelido" style="width:100%;padding:13px;border-radius:10px;border:1px solid #8b5cf6;background:#211036;color:white;font-size:16px">
+<button id="saveName">SALVAR NOME</button>
+<button class="secondary" id="profileBack">VOLTAR</button>
+</section>
+<section class="card hidden" id="ranking">
+<div class="logo" style="font-size:38px">Ranking</div>
+<p class="sub">Melhores pontuações salvas neste aparelho.</p>
+<div id="rankingList"></div>
+<button class="secondary" id="rankingBack">VOLTAR</button>
+</section>
+<section class="card hidden" id="result">
+<div class="logo" style="font-size:38px">QuizTech</div><h2 style="text-align:center">Desafio concluído!</h2>
+<div class="score" id="finalScore">0/25</div><p id="message" class="sub"></p>
+<div id="review"></div><button id="again">JOGAR NOVAMENTE</button><button class="secondary" id="homeBtn">VOLTAR AO INÍCIO</button>
+</section>
+</main>
+<script>
+const questions = [{"question": "O que significa tecnologia a serviço da educação?", "options": ["Usar aparelhos apenas para diversão", "Utilizar recursos tecnológicos para melhorar o ensino e a aprendizagem", "Substituir todas as escolas por computadores", "Evitar atividades em grupo"], "answer": 1}, {"question": "Qual é uma vantagem de utilizar vídeos educativos nas aulas?", "options": ["Dificultar o aprendizado", "Explicar conteúdos de forma visual e dinâmica", "Evitar a participação dos alunos", "Substituir todas as atividades"], "answer": 1}, {"question": "Como a internet pode ajudar os estudantes?", "options": ["Acessar pesquisas e materiais educativos", "Evitar os estudos", "Impedir a comunicação", "Apagar atividades"], "answer": 0}, {"question": "Qual ferramenta pode ser usada para criar apresentações?", "options": ["Calculadora", "PowerPoint", "Relógio", "Bloco de notas"], "answer": 1}, {"question": "Para que servem os jogos educativos?", "options": ["Apenas passar o tempo", "Aprender de forma interativa e divertida", "Evitar estudar", "Substituir a escola"], "answer": 1}, {"question": "O que é uma aula virtual?", "options": ["Uma aula em plataformas digitais", "Uma aula sem professor", "Uma prova impressa", "Uma atividade ao ar livre"], "answer": 0}, {"question": "Qual é a função de um aplicativo de estudos?", "options": ["Apagar conteúdos", "Revisar matérias e organizar tarefas", "Impedir pesquisas", "Substituir os livros sempre"], "answer": 1}, {"question": "Como a tecnologia pode ajudar alunos com deficiência?", "options": ["Dificultar o acesso", "Oferecer acessibilidade e inclusão", "Impedir a participação", "Eliminar atividades"], "answer": 1}, {"question": "O que é uma biblioteca digital?", "options": ["Uma loja de computadores", "Uma plataforma com livros e materiais digitais", "Um jogo eletrônico", "Uma rede social"], "answer": 1}, {"question": "Como usar a internet de forma responsável?", "options": ["Compartilhar tudo sem conferir", "Acreditar em qualquer publicação", "Verificar se as informações são confiáveis", "Nunca pesquisar"], "answer": 2}, {"question": "Como a inteligência artificial pode ajudar estudantes?", "options": ["Explicar conteúdos e responder dúvidas", "Fazer a escola desaparecer", "Impedir o aprendizado", "Bloquear pesquisas"], "answer": 0}, {"question": "Para que servem simulados digitais?", "options": ["Substituir todas as aulas", "Praticar e identificar dificuldades", "Evitar avaliações", "Apagar respostas"], "answer": 1}, {"question": "O que são plataformas educacionais?", "options": ["Sites e aplicativos que apoiam o ensino e a aprendizagem", "Apenas redes sociais", "Lojas virtuais", "Jogos sem conteúdo educativo"], "answer": 0}, {"question": "Para que servem mapas digitais na Geografia?", "options": ["Mostrar locais e informações geográficas", "Editar textos", "Criar músicas", "Fazer cálculos financeiros"], "answer": 0}, {"question": "Como podemos compartilhar documentos pela internet?", "options": ["Somente por papel", "Usando armazenamento na nuvem", "Desligando o aparelho", "Apagando o arquivo"], "answer": 1}, {"question": "Como a tecnologia pode estimular a criatividade?", "options": ["Criando vídeos, desenhos, apresentações e projetos", "Impedindo novas ideias", "Evitando trabalhos", "Limitando a comunicação"], "answer": 0}, {"question": "O que acontece em aulas interativas?", "options": ["Os alunos participam mais ativamente", "Ninguém participa", "Só existe leitura", "Não há atividades"], "answer": 0}, {"question": "O que devemos fazer antes de compartilhar uma notícia?", "options": ["Compartilhar imediatamente", "Verificar a fonte e a veracidade", "Mudar o título", "Ignorar a origem"], "answer": 1}, {"question": "O que a realidade virtual pode oferecer na educação?", "options": ["Experiências imersivas para explorar conteúdos", "Apenas mensagens de texto", "Somente cálculos", "Nenhuma experiência visual"], "answer": 0}, {"question": "Qual é o papel do professor no uso da tecnologia?", "options": ["Ser substituído pelos aparelhos", "Orientar e facilitar a aprendizagem", "Impedir perguntas", "Evitar atividades digitais"], "answer": 1}, {"question": "O que significa inclusão digital?", "options": ["Garantir acesso e oportunidades de aprendizagem com tecnologia", "Proibir computadores", "Usar internet apenas para jogos", "Evitar recursos digitais"], "answer": 0}, {"question": "Como podcasts educativos podem ajudar?", "options": ["Permitir aprender ouvindo explicações e conteúdos", "Impedir a revisão", "Substituir toda leitura", "Bloquear informações"], "answer": 0}, {"question": "Qual é um risco do uso excessivo da tecnologia sem orientação?", "options": ["Melhorar sempre a concentração", "Distração e dificuldade de concentração", "Garantir notas máximas", "Eliminar todas as dúvidas"], "answer": 1}, {"question": "Como a tecnologia facilita trabalhos em grupo?", "options": ["Permite criar e editar projetos em colaboração", "Impede a troca de ideias", "Apaga os trabalhos", "Evita a comunicação"], "answer": 0}, {"question": "Qual é o principal objetivo da tecnologia na educação?", "options": ["Tornar o ensino mais difícil", "Tornar a aprendizagem mais acessível, dinâmica e eficiente", "Eliminar os professores", "Substituir todas as escolas"], "answer": 1}];
+let current=0,score=0,chosen=null,locked=false,results=[];
+const $=id=>document.getElementById(id);
+const STORE_KEY='quiztech_players_v1';
+let playerName=localStorage.getItem('quiztech_name')||'Visitante';
+function getPlayers(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||'[]')}catch(e){return []}}
+function setPlayers(p){localStorage.setItem(STORE_KEY,JSON.stringify(p))}
+function totalPoints(){return Number(localStorage.getItem('quiztech_total_points')||0)}
+function show(id){
+ ['home','game','result','profile','ranking'].forEach(x=>{
+   const el=$(x);
+   el.classList.toggle('hidden',x!==id);
+   el.classList.remove('screen-enter');
+ });
+ const active=$(id);
+ void active.offsetWidth;
+ active.classList.add('screen-enter');
+}
+function refreshName(){ $('playerName').value=playerName==='Visitante'?'':playerName; $('profileName').textContent=playerName; $('profilePoints').textContent=totalPoints(); }
+function start(){
+ const entered=$('playerName').value.trim();
+ if(entered){playerName=entered;localStorage.setItem('quiztech_name',playerName)}
+ if(!playerName.trim())playerName='Visitante';
+ current=0;score=0;results=[];show('game');render()
+}
+function render(){
+ chosen=null;locked=false;$('next').disabled=true;$('next').textContent='ESCOLHA UMA ALTERNATIVA';$('next').onclick=confirmAnswer;$('feedback').textContent='';
+ const q=questions[current];$('counter').textContent=`Pergunta ${current+1} de ${questions.length}`;
+ $('points').textContent=`${score} pontos`;$('bar').style.width=`${current/questions.length*100}%`;
+ $('question').textContent=q.question;$('question').classList.remove('question-enter');void $('question').offsetWidth;$('question').classList.add('question-enter');$('options').innerHTML='';
+ q.options.forEach((opt,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+') '+opt;b.onclick=()=>select(i,b);$('options').appendChild(b)});
+}
+function select(i,button){
+ if(locked)return;chosen=i;locked=true;const q=questions[current],ok=i===q.answer;
+ if(ok){score++;localStorage.setItem('quiztech_total_points',String(totalPoints()+1))}
+ results.push({chosen:i,correct:q.answer,ok});
+ document.querySelectorAll('.option').forEach((b,index)=>{b.disabled=true;b.classList.remove('selected');b.classList.add(index===q.answer?'correct-answer':'wrong-answer')});
+ $('feedback').textContent=ok?'ACERTOU! +1 PONTO 🎉':'OPS! A resposta certa está em verde.';
+ $('feedback').style.color=ok?'#8fffc0':'#ff9aaa';$('points').textContent=`${score} pontos`;
+ $('next').textContent=current===questions.length-1?'VER RESULTADO':'PRÓXIMA PERGUNTA';$('next').disabled=false;$('next').onclick=advanceQuestion;
+}
+function confirmAnswer(){if(chosen!==null)select(chosen,document.querySelectorAll('.option')[chosen])}
+function advanceQuestion(){current++;if(current<questions.length){render()}else finish()}
+function finish(){
+ const players=getPlayers();
+ players.push({name:playerName,score:score,date:Date.now()});
+ players.sort((a,b)=>b.score-a.score || a.date-b.date);
+ setPlayers(players.slice(0,20));
+ show('result');$('finalScore').textContent=`${score}/${questions.length}`;
+ $('message').textContent=score>=20?'Excelente! Você domina o assunto!':score>=13?'Muito bem! Continue aprendendo.':'Bom esforço! Jogue novamente para praticar.';
+ $('review').innerHTML=results.map((r,i)=>`<div class="review"><b class="${r.ok?'correct':'wrong'}">Pergunta ${i+1}: ${r.ok?'Acertou':'Errou'}</b><br><span class="muted">Resposta correta: ${String.fromCharCode(65+r.correct)}) ${questions[i].options[r.correct]}</span></div>`).join('');
+}
+$('start').onclick=start;$('next').onclick=confirmAnswer;$('again').onclick=start;$('homeBtn').onclick=()=>{refreshName();show('home')};
+$('how').onclick=()=>alert('Responda às 25 perguntas. Cada acerto vale 1 ponto. Seu total fica salvo neste aparelho. O ranking mostra as melhores partidas.');
+$('profileBtn').onclick=()=>{refreshName();$('renameInput').value=playerName==='Visitante'?'':playerName;show('profile')};
+$('rankingBtn').onclick=()=>{const p=getPlayers();$('rankingList').innerHTML=p.length?p.map((v,i)=>`<div class="review"><b>${i+1}º — ${escapeText(v.name)}</b><br><span class="muted">${v.score} pontos nesta partida</span></div>`).join(''):'<p class="sub">Ainda não há partidas no ranking. Jogue para aparecer aqui!</p>';show('ranking')};
+$('saveName').onclick=()=>{const n=$('renameInput').value.trim();if(!n){alert('Digite um apelido primeiro.');return}playerName=n;localStorage.setItem('quiztech_name',playerName);refreshName();alert('Nome atualizado!');show('home')};
+$('profileBack').onclick=()=>{refreshName();show('home')};$('rankingBack').onclick=()=>show('home');
+function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+refreshName();
+</script>
+</body>
+</html>

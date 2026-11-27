@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">QuizTech</string>
+    <string name="title_activity_main">QuizTech</string>
+    <string name="package_name">com.quiztech.app</string>
+    <string name="custom_url_scheme">com.quiztech.app</string>
+</resources>
